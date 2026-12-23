@@ -7,10 +7,10 @@ import { categories } from "../data/categories";
 import translations from "../data/translations";
 
 const defaultTheme = {
-  page: "#f8f7f4", accent: "#a33b66", text: "#292822", muted: "#77746c",
-  surface: "#ffffff", border: "#e7e4dc", borderWidth: 1, headerStyle: "soft",
+  page: "#191719", accent: "#b63e4d", text: "#f5ece7", muted: "#c2b6b1",
+  surface: "#262325", border: "#44383c", borderWidth: 1, headerStyle: "soft",
   font: '"Inter", "Segoe UI", Arial, sans-serif', radius: 20, imageHeight: 190,
-  fontSize: 16, venueType: "restaurant", colorTheme: "white", menuStyle: "creative",
+  fontSize: 16, venueType: "restaurant", colorTheme: "black", menuStyle: "cozy",
 };
 
 function App() {
@@ -77,7 +77,7 @@ function App() {
 
   const themeStyle = {
     "--color-page": theme.page, "--color-accent": theme.accent, "--color-text": theme.text,
-    "--color-muted": theme.muted, "--color-surface": theme.surface,
+    "--color-muted": theme.muted, "--color-accent-text": theme.colorTheme === "black" ? ("color-mix(in srgb, " + theme.accent + " 72%, #fff0e8)") : theme.accent, "--color-surface": theme.surface,
     "--color-surface-raised": theme.surface, "--color-border": theme.border,
     "--card-border-width": `${theme.borderWidth}px`,
     "--color-accent-dark": `color-mix(in srgb, ${theme.accent} 78%, #241812)`,
@@ -101,3 +101,5 @@ function App() {
 }
 
 export default App;
+
+
