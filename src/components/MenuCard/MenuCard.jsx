@@ -28,7 +28,7 @@ function MenuCard({ item, telegram, currency, t }) {
       </div>
 
       <div className="menu-card__content">
-        <h2 className="menu-card__name">{item.nameUz}</h2>
+        <h3 className="menu-card__name">{item.nameUz}</h3>
         <p className="menu-card__description">{item.descriptionUz}</p>
 
         <div className="menu-card__footer">
@@ -57,3 +57,4 @@ function MenuCard({ item, telegram, currency, t }) {
 }
 
 export default MenuCard;
+
