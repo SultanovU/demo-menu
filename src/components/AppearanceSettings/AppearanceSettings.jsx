@@ -2,17 +2,17 @@ import { useEffect, useState } from "react";
 import "./AppearanceSettings.css";
 
 const styles = ["premium", "luxury", "classic", "minimal", "cozy", "creative"];
-const accentByStyle = { premium: "#a8874d", luxury: "#c5a66b", classic: "#79583b", minimal: "#646b67", cozy: "#a34e34", creative: "#a33b66" };
+const accentByStyle = { premium: "#a8874d", luxury: "#c5a66b", classic: "#79583b", minimal: "#646b67", cozy: "#b63e4d", creative: "#a33b66" };
 const palettes = {
   white: { page: "#f7f5f0", surface: "#ffffff", text: "#292822", muted: "#77746c", border: "#e7e3da" },
-  black: { page: "#171715", surface: "#242320", text: "#f5f1e8", muted: "#b4afa3", border: "#45423b" },
+  black: { page: "#191719", surface: "#262325", text: "#f5ece7", muted: "#c2b6b1", border: "#44383c" },
 };
 const whiteStyleTones = {
   premium: { page: "#f3f1e9", surface: "#fcfbf7", border: "#e4dece" },
   luxury: { page: "#f0eee9", surface: "#faf9f5", border: "#ded8ca" },
   classic: { page: "#f3eee6", surface: "#fdfbf7", border: "#dfd4c5" },
   minimal: { page: "#f7f7f5", surface: "#ffffff", border: "#e5e7e5" },
-  cozy: { page: "#f5eee5", surface: "#fffaf3", border: "#e8d9c8" },
+  cozy: { page: "#f6eee9", surface: "#fffaf6", border: "#e5d4cd" },
   creative: { page: "#f5f0f5", surface: "#ffffff", border: "#e7dce7" },
 };
 const radiusByStyle = { premium: 13, luxury: 10, classic: 15, minimal: 9, cozy: 22, creative: 18 };
@@ -95,3 +95,4 @@ function AppearanceSettings({ theme, onThemeChange, t }) {
 }
 
 export default AppearanceSettings;
+
