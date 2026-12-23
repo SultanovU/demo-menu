@@ -1,72 +1,32 @@
-.menu-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-items: stretch;
-  gap: 22px;
-  padding: 8px 0 24px;
-}
-
-.menu-grid__empty {
-  grid-column: 1 / -1;
-  display: grid;
-  justify-items: center;
-  gap: 6px;
-  margin: 14px 0;
-  padding: 42px 20px;
-  border: 1px dashed var(--color-border);
-  border-radius: var(--radius-card);
-  background: color-mix(in srgb, var(--color-surface) 72%, transparent);
-  color: var(--color-muted);
-  text-align: center;
-}
-
-.menu-grid__empty p {
-  margin: 0;
-  color: var(--color-text);
-  font-weight: 700;
-}
-
-.menu-grid__empty-icon {
-  color: var(--color-accent);
-  font-size: 32px;
-}
-
-@media (max-width: 940px) {
-  .menu-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
-  }
-}
-
-@media (max-width: 600px) {
-  .menu-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-    padding-top: 8px;
-  }
-}
-
-@media (max-width: 360px) {
-  .menu-grid {
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
-}
-
-.menu-section { padding-top: 26px; scroll-margin-top: 80px; }
+.menu-section { padding-top: clamp(24px, 3vw, 40px); }
 .menu-section__heading {
   display: flex;
   align-items: center;
-  gap: 18px;
-  margin: 0 0 12px;
+  gap: 16px;
+  margin: 0 0 18px;
   color: var(--color-text);
-  font-size: clamp(21px, 3vw, 30px);
-  font-weight: 750;
-  letter-spacing: -0.035em;
+  font-size: calc(clamp(23px, 3vw, 32px) * var(--menu-font-scale, 1));
+  font-weight: 700;
+  letter-spacing: -.035em;
+  line-height: 1.2;
 }
 .menu-section__heading::after {
   content: "";
   flex: 1;
+  min-width: 16px;
   height: 1px;
   background: var(--color-border);
+}
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: clamp(16px, 2vw, 24px);
+}
+@media (max-width: 950px) {
+  .menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .menu-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .menu-section__heading { gap: 12px; margin-bottom: 14px; }
 }
