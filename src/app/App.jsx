@@ -5,17 +5,26 @@ import MenuGrid from "../components/MenuGrid/MenuGrid";
 import AppearanceSettings from "../components/AppearanceSettings/AppearanceSettings";
 import { categories } from "../data/categories";
 import translations from "../data/translations";
+import { getFont } from "../data/fonts";
 
 const defaultTheme = {
   page: "#191719", accent: "#b63e4d", text: "#f5ece7", muted: "#c2b6b1",
   surface: "#262325", border: "#44383c", borderWidth: 1, headerStyle: "soft",
   font: '"Inter", "Segoe UI", Arial, sans-serif', radius: 20, imageHeight: 190,
-  fontSize: 16, venueType: "restaurant", colorTheme: "black", menuStyle: "cozy",
+  fontChoice: "inter", fontSize: 16, venueType: "restaurant", colorTheme: "black", menuStyle: "cozy",
 };
 
 function App() {
   const [activeCategory, setActiveCategory] = useState("all");
-  const [theme, setTheme] = useState(defaultTheme);
+  const [theme, setTheme] = useState(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem("menu-appearance") || "null");
+      if (!saved || !["white", "black"].includes(saved.colorTheme)) return defaultTheme;
+      return { ...defaultTheme, ...saved, font: getFont(saved.fontChoice).family };
+    } catch {
+      return defaultTheme;
+    }
+  });
   const navigation = useRef(null);
   const pendingScroll = useRef(null);
   const t = translations;
@@ -23,7 +32,7 @@ function App() {
   useEffect(() => {
     document.documentElement.style.backgroundColor = theme.page;
     document.body.style.backgroundColor = theme.page;
-  }, [theme.page]);
+  }, [theme]);
 
   useEffect(() => {
     let frame = 0;
@@ -101,5 +110,6 @@ function App() {
 }
 
 export default App;
+
 
 
