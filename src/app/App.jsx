@@ -1,32 +1,23 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Header from "../components/Header/Header";
 import CategoryTabs from "../components/CategoryTabs/CategoryTabs";
 import MenuGrid from "../components/MenuGrid/MenuGrid";
 import AppearanceSettings from "../components/AppearanceSettings/AppearanceSettings";
+import { categories } from "../data/categories";
 import translations from "../data/translations";
 
 const defaultTheme = {
-  page: "#f8f7f4",
-  accent: "#a33b66",
-  text: "#292822",
-  muted: "#77746c",
-  surface: "#ffffff",
-  border: "#e7e4dc",
-  borderWidth: 1,
-  headerStyle: "soft",
-  font: '"Inter", "Segoe UI", Arial, sans-serif',
-  radius: 20,
-  imageHeight: 190,
-  fontSize: 16,
-  venueType: "restaurant",
-  colorTheme: "white",
-  menuStyle: "creative",
+  page: "#f8f7f4", accent: "#a33b66", text: "#292822", muted: "#77746c",
+  surface: "#ffffff", border: "#e7e4dc", borderWidth: 1, headerStyle: "soft",
+  font: '"Inter", "Segoe UI", Arial, sans-serif', radius: 20, imageHeight: 190,
+  fontSize: 16, venueType: "restaurant", colorTheme: "white", menuStyle: "creative",
 };
 
 function App() {
-  const [activeCategory, setActiveCategory] = useState("Все");
-  const [searchQuery, setSearchQuery] = useState("");
+  const [activeCategory, setActiveCategory] = useState("all");
   const [theme, setTheme] = useState(defaultTheme);
+  const navigation = useRef(null);
+  const pendingScroll = useRef(null);
   const t = translations;
 
   useEffect(() => {
@@ -34,57 +25,77 @@ function App() {
     document.body.style.backgroundColor = theme.page;
   }, [theme.page]);
 
+  useEffect(() => {
+    let frame = 0;
+    let timer;
+    const update = () => {
+      frame = 0;
+      const navHeight = navigation.current?.offsetHeight ?? 64;
+      const threshold = navHeight + 20;
+      const sections = [...document.querySelectorAll("[data-menu-section]")];
+      let current = "all";
+      for (const section of sections) {
+        if (section.getBoundingClientRect().top <= threshold) current = section.dataset.menuSection;
+      }
+      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2 && window.scrollY > 0) {
+        current = sections.at(-1)?.dataset.menuSection ?? current;
+      }
+      if (!pendingScroll.current) setActiveCategory(current);
+    };
+    const onScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        pendingScroll.current = null;
+        update();
+      }, 160);
+    };
+    const cancel = () => { pendingScroll.current = null; };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    window.addEventListener("wheel", cancel, { passive: true });
+    window.addEventListener("touchstart", cancel, { passive: true });
+    update();
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      window.removeEventListener("wheel", cancel);
+      window.removeEventListener("touchstart", cancel);
+      window.cancelAnimationFrame(frame);
+      window.clearTimeout(timer);
+    };
+  }, []);
+
+  function selectCategory(id) {
+    setActiveCategory(id);
+    const section = id === "all" ? null : document.getElementById("category-" + id);
+    const top = section ? window.scrollY + section.getBoundingClientRect().top - (navigation.current?.offsetHeight ?? 64) - 12 : 0;
+    pendingScroll.current = id;
+    window.scrollTo({ top: Math.max(0, top), behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+    window.setTimeout(() => { pendingScroll.current = null; }, 1200);
+  }
+
   const themeStyle = {
-    "--color-page": theme.page,
-    "--color-accent": theme.accent,
-    "--color-text": theme.text,
-    "--color-muted": theme.muted,
-    "--color-surface": theme.surface,
-    "--color-surface-raised": theme.surface,
-    "--color-border": theme.border,
+    "--color-page": theme.page, "--color-accent": theme.accent, "--color-text": theme.text,
+    "--color-muted": theme.muted, "--color-surface": theme.surface,
+    "--color-surface-raised": theme.surface, "--color-border": theme.border,
     "--card-border-width": `${theme.borderWidth}px`,
     "--color-accent-dark": `color-mix(in srgb, ${theme.accent} 78%, #241812)`,
     "--shadow-card": `0 10px 30px color-mix(in srgb, ${theme.text} 9%, transparent)`,
     "--shadow-card-hover": `0 18px 38px color-mix(in srgb, ${theme.text} 16%, transparent)`,
-    "--font-family": theme.font,
-    "--radius-card": `${theme.radius}px`,
+    "--font-family": theme.font, "--radius-card": `${theme.radius}px`,
     "--radius-control": `${Math.round(theme.radius * 0.7)}px`,
-    "--card-image-height": `${theme.imageHeight}px`,
-    "--menu-font-scale": theme.fontSize / 16,
+    "--card-image-height": `${theme.imageHeight}px`, "--menu-font-scale": theme.fontSize / 16,
   };
 
   return (
     <main className="app" style={themeStyle} data-header-style={theme.headerStyle} data-menu-style={theme.menuStyle}>
       <Header venueType={theme.venueType} t={t} />
-
-      <div className="menu-controls">
-        <input
-          className="menu-search"
-          type="search"
-          value={searchQuery}
-          onChange={(event) => setSearchQuery(event.target.value)}
-          placeholder={t.searchPlaceholder}
-          aria-label={t.searchAria}
-        />
+      <div className="category-navigation" ref={navigation}>
+        <CategoryTabs categories={categories} activeCategory={activeCategory} onCategoryChange={selectCategory} t={t} />
       </div>
-
-      <CategoryTabs
-        activeCategory={activeCategory}
-        onCategoryChange={setActiveCategory}
-        t={t}
-      />
-
-      <MenuGrid
-        activeCategory={activeCategory}
-        searchQuery={searchQuery}
-        t={t}
-      />
-
-      <AppearanceSettings
-        theme={theme}
-        onThemeChange={setTheme}
-        t={t}
-      />
+      <MenuGrid categories={categories} t={t} />
+      <AppearanceSettings theme={theme} onThemeChange={setTheme} t={t} />
     </main>
   );
 }
