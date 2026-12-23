@@ -2,8 +2,8 @@
   position: sticky;
   top: 0;
   z-index: 20;
-  margin: 20px 0 0;
-  padding: 10px 0;
+  margin-top: 18px;
+  padding-block: 10px;
   background: var(--color-page);
   border-bottom: 1px solid var(--color-border);
 }
@@ -11,36 +11,35 @@
   position: relative;
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 8px;
   overflow-x: auto;
+  overscroll-behavior-x: contain;
   scrollbar-width: none;
   padding: 4px;
 }
 .category-tabs::-webkit-scrollbar { display: none; }
 .category-tabs__button {
   flex: 0 0 auto;
-  min-height: 42px;
-  padding: 0 17px;
+  min-height: 44px;
+  padding: 0 18px;
   border: 1px solid var(--color-border);
   border-radius: 999px;
   background: var(--color-surface);
   color: var(--color-muted);
-  font-size: calc(13px * var(--menu-font-scale, 1));
+  font-size: calc(14px * var(--menu-font-scale, 1));
   font-weight: 650;
   cursor: pointer;
-  transition: background 180ms ease, color 180ms ease, border-color 180ms ease;
+  transition: background 160ms ease, color 160ms ease, border-color 160ms ease;
 }
 .category-tabs__button:hover { border-color: var(--color-accent); color: var(--color-text); }
-.category-tabs__button--active,
-.category-tabs__button--active:hover {
+.category-tabs__button--active, .category-tabs__button--active:hover {
   border-color: var(--color-accent);
   background: var(--color-accent);
-  color: #fff;
-  box-shadow: 0 5px 12px color-mix(in srgb, var(--color-accent) 24%, transparent);
+  color: white;
 }
-@media (max-width: 560px) {
-  .category-tabs { gap: 7px; }
-  .category-tabs__button { min-height: 39px; padding: 0 14px; font-size: 12px; }
+@media (max-width: 600px) {
+  .category-navigation { margin-top: 12px; }
+  .category-tabs__button { min-height: 42px; padding-inline: 15px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .category-tabs__button { transition: none; }
