@@ -5,7 +5,7 @@ const menu = [
     nameUz: "Shivit oshi",
     description: "Домашняя зелёная лапша с нежной говядиной и овощами",
     descriptionUz: "Uyda tayyorlangan ko‘katli lag‘mon, mol go‘shti va sabzavotlar bilan",
-    searchTerms: ["shivit oshi", "shivit", "green noodles", "xorazm lagmon", "хорезмская лапша"],
+
     price: 42000,
     category: "Блюда",
     categoryUz: "Taomlar",
@@ -18,7 +18,7 @@ const menu = [
     nameUz: "Tuxum barak",
     description: "Тонкое тесто с яичной начинкой, подаётся со сметаной",
     descriptionUz: "Tuxumli masalliq solingan yupqa xamir, qaymoq bilan tortiladi",
-    searchTerms: ["tuxum barak", "tukhum barak", "egg dumplings", "яичные вареники"],
+
     price: 38000,
     category: "Блюда",
     categoryUz: "Taomlar",
@@ -31,7 +31,7 @@ const menu = [
     nameUz: "Xorazm palovi",
     description: "Рассыпчатый рис, сочная говядина, морковь и зира",
     descriptionUz: "Uvalanib turadigan guruch, shirali mol go‘shti, sabzi va zira",
-    searchTerms: ["khorezm pilaf", "uzbek pilaf", "pilaf", "plov", "palov", "osh"],
+
     price: 48000,
     category: "Блюда",
     categoryUz: "Taomlar",
@@ -44,7 +44,7 @@ const menu = [
     nameUz: "Uy lag‘moni",
     description: "Тянутая лапша, мясо и овощи в насыщенном бульоне",
     descriptionUz: "Cho‘zma lag‘mon, go‘sht va sabzavotlar quyuq sho‘rvada",
-    searchTerms: ["lagman", "lagmon", "lag'mon", "noodle soup", "noodles"],
+
     price: 45000,
     category: "Блюда",
     categoryUz: "Taomlar",
@@ -57,7 +57,7 @@ const menu = [
     nameUz: "Go‘shtli gumma",
     description: "Хрустящая домашняя выпечка с ароматной мясной начинкой",
     descriptionUz: "Xushbo‘y go‘shtli masalliq solingan qarsildoq uy somsasi",
-    searchTerms: ["gumma", "meat pastry", "fried pastry", "meat pie"],
+
     price: 12000,
     category: "Блюда",
     categoryUz: "Taomlar",
@@ -70,10 +70,10 @@ const menu = [
     nameUz: "Mol go‘shtidan shashlik",
     description: "Мясо на углях с луком и свежей лепёшкой",
     descriptionUz: "Ko‘mirda pishirilgan go‘sht, piyoz va yangi non bilan",
-    searchTerms: ["shashlik", "kebab", "beef kebab", "kabob"],
+
     price: 55000,
-    category: "Блюда",
-    categoryUz: "Taomlar",
+    category: "Блюда на углях",
+    categoryUz: "Ko‘mirda pishirilgan taomlar",
     image: "https://images.unsplash.com/photo-1544025162-d76694265947?w=900&auto=format&fit=crop&q=85",
     available: true,
   },
@@ -83,7 +83,7 @@ const menu = [
     nameUz: "Achchiq-chuchuk salati",
     description: "Тонко нарезанные томаты, лук и свежая зелень",
     descriptionUz: "Yupqa to‘g‘ralgan pomidor, piyoz va barra ko‘katlar",
-    searchTerms: ["achichuk", "achchiq chuchuk", "tomato salad", "fresh tomato salad"],
+
     price: 18000,
     category: "Салаты",
     categoryUz: "Salatlar",
@@ -96,7 +96,7 @@ const menu = [
     nameUz: "Uy salati",
     description: "Сезонные овощи, огурец, томат и зелень",
     descriptionUz: "Mavsumiy sabzavotlar, bodring, pomidor va ko‘katlar",
-    searchTerms: ["house salad", "homestyle salad", "fresh salad", "sabzavot salat"],
+
     price: 22000,
     category: "Салаты",
     categoryUz: "Salatlar",
@@ -109,10 +109,10 @@ const menu = [
     nameUz: "Ko‘kat va suzma",
     description: "Домашняя сузьма с зеленью и тёплой лепёшкой",
     descriptionUz: "Uy suzmasi barra ko‘katlar va issiq non bilan",
-    searchTerms: ["suzma", "suzma with herbs", "herbs and suzma", "curd"],
+
     price: 16000,
-    category: "Салаты",
-    categoryUz: "Salatlar",
+    category: "Холодные закуски",
+    categoryUz: "Sovuq gazaklar",
     image: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=900&auto=format&fit=crop&q=85",
     available: true,
   },
@@ -122,7 +122,7 @@ const menu = [
     nameUz: "Ayron",
     description: "Холодный кисломолочный напиток собственного приготовления",
     descriptionUz: "Uyda tayyorlangan sovuq qatiqli ichimlik",
-    searchTerms: ["ayran", "ayran drink", "yogurt drink", "doogh"],
+
     price: 10000,
     category: "Напитки",
     categoryUz: "Ichimliklar",
@@ -135,7 +135,7 @@ const menu = [
     nameUz: "Ko‘k choy",
     description: "Ароматный чайник свежезаваренного чая",
     descriptionUz: "Yangi damlangan xushbo‘y ko‘k choy",
-    searchTerms: ["green tea", "kok choy", "zelenyi chai"],
+
     price: 8000,
     category: "Напитки",
     categoryUz: "Ichimliklar",
@@ -148,7 +148,7 @@ const menu = [
     nameUz: "Quritilgan mevalar kompoti",
     description: "Домашний прохладный напиток без лишней сладости",
     descriptionUz: "Uyda tayyorlangan me’yorida shirin va salqin ichimlik",
-    searchTerms: ["dried fruit compote", "dried fruit drink", "kompot", "uzvar"],
+
     price: 12000,
     category: "Напитки",
     categoryUz: "Ichimliklar",
@@ -161,7 +161,7 @@ const menu = [
     nameUz: "Chak-chak",
     description: "Золотистые кусочки теста с натуральным мёдом",
     descriptionUz: "Tabiiy asal qo‘shilgan tillarang xamir bo‘lakchalari",
-    searchTerms: ["chak chak", "chak-chak", "honey dessert", "honey pastry"],
+
     price: 18000,
     category: "Десерты",
     categoryUz: "Shirinliklar",
@@ -174,12 +174,72 @@ const menu = [
     nameUz: "Paxlava",
     description: "Слоёный десерт с орехами и лёгким сиропом",
     descriptionUz: "Yong‘oq va yengil sharbatli qatlamali shirinlik",
-    searchTerms: ["baklava", "pakhlava", "baklawa", "nut pastry"],
+
     price: 22000,
     category: "Десерты",
     categoryUz: "Shirinliklar",
     image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=900&auto=format&fit=crop&q=85",
     available: false,
+  },
+  {
+    "id": 15,
+    "name": "Лепёшка с сузьмой",
+    "nameUz": "Suzmali non",
+    "description": "Свежая лепёшка с домашней сузьмой и зеленью",
+    "descriptionUz": "Uy suzmasi va ko‘katlar bilan yangi non",
+    "price": 18000,
+    "category": "Холодные закуски",
+    "categoryUz": "Sovuq gazaklar",
+    "image": "https://images.unsplash.com/photo-1547592180-85f173990554?w=900&auto=format&fit=crop&q=85",
+    "available": true
+  },
+  {
+    "id": 16,
+    "name": "Овощное ассорти",
+    "nameUz": "Sabzavot assorti",
+    "description": "Свежие огурцы, томаты и зелень",
+    "descriptionUz": "Yangi bodring, pomidor va ko‘katlar",
+    "price": 20000,
+    "category": "Холодные закуски",
+    "categoryUz": "Sovuq gazaklar",
+    "image": "https://images.unsplash.com/photo-1518843875459-f738682238a6?w=900&auto=format&fit=crop&q=85",
+    "available": true
+  },
+  {
+    "id": 17,
+    "name": "Шурпа",
+    "nameUz": "Sho‘rva",
+    "description": "Наваристый бульон с говядиной и овощами",
+    "descriptionUz": "Mol go‘shti va sabzavotli sho‘rva",
+    "price": 38000,
+    "category": "Супы",
+    "categoryUz": "Sho‘rvalar",
+    "image": "https://images.unsplash.com/photo-1547592166-23ac45744acd?w=900&auto=format&fit=crop&q=85",
+    "available": true
+  },
+  {
+    "id": 18,
+    "name": "Чечевичный суп",
+    "nameUz": "Mosh sho‘rva",
+    "description": "Нежный суп из чечевицы с овощами",
+    "descriptionUz": "Sabzavotli yasmiq sho‘rvasi",
+    "price": 26000,
+    "category": "Супы",
+    "categoryUz": "Sho‘rvalar",
+    "image": "https://images.unsplash.com/photo-1603105037880-880cd4edfb0d?w=900&auto=format&fit=crop&q=85",
+    "available": true
+  },
+  {
+    "id": 19,
+    "name": "Шашлык из курицы",
+    "nameUz": "Tovuq shashlik",
+    "description": "Куриное филе на углях с луком",
+    "descriptionUz": "Piyoz bilan ko‘mirda pishirilgan tovuq filesi",
+    "price": 42000,
+    "category": "Блюда на углях",
+    "categoryUz": "Ko‘mirda pishirilgan taomlar",
+    "image": "https://images.unsplash.com/photo-1532550907401-a500c9a57435?w=900&auto=format&fit=crop&q=85",
+    "available": true
   },
 ];
 
