@@ -18,7 +18,7 @@
 .cafe-header__info { min-width: 0; }
 .cafe-header__eyebrow {
   margin: 0 0 6px;
-  color: var(--color-accent);
+  color: var(--color-accent-text, var(--color-accent));
   font-size: calc(12px * var(--menu-font-scale, 1));
   font-weight: 700;
   letter-spacing: .1em;
@@ -39,7 +39,7 @@
 .cafe-header__phone {
   display: inline-block;
   margin-top: 10px;
-  color: var(--color-accent);
+  color: var(--color-accent-text, var(--color-accent));
   font-size: calc(14px * var(--menu-font-scale, 1));
   font-weight: 700;
   text-decoration: none;
@@ -53,7 +53,7 @@
   border-left: 1px solid var(--color-border);
 }
 .cafe-header__brand-note span {
-  color: var(--color-accent);
+  color: var(--color-accent-text, var(--color-accent));
   font-size: 11px;
   font-weight: 700;
   letter-spacing: .07em;
@@ -67,7 +67,7 @@
   border: 1px solid var(--color-border);
   border-radius: 999px;
   background: var(--color-surface);
-  color: var(--color-accent);
+  color: var(--color-accent-text, var(--color-accent));
   font-size: 11px;
   font-weight: 700;
 }
@@ -93,3 +93,4 @@
   .cafe-header__venue { grid-column: 1 / -1; justify-self: start; }
   .cafe-header__address { font-size: calc(14px * var(--menu-font-scale, 1)); }
 }
+

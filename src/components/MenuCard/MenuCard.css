@@ -10,7 +10,7 @@
   box-shadow: var(--shadow-card);
   transition: box-shadow 180ms ease, border-color 180ms ease;
 }
-.menu-card:focus-within { border-color: var(--color-accent); }
+.menu-card:focus-within { border-color: var(--color-accent-text, var(--color-accent)); }
 @media (hover: hover) {
   .menu-card:hover {
     border-color: color-mix(in srgb, var(--color-accent) 35%, var(--color-border));
