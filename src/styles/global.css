@@ -58,49 +58,4 @@ select:focus-visible {
   transition: background-color 260ms ease, color 260ms ease;
 }
 
-.menu-controls {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 28px 0 18px;
-}
-
-.menu-search {
-  display: block;
-  width: min(100%, 620px);
-  min-width: 0;
-  min-height: 52px;
-  margin: 0;
-  padding: 0 18px 0 48px;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-control);
-  background-color: var(--color-surface);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%2377766d' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: 17px center;
-  color: var(--color-text);
-  font-size: calc(14px * var(--menu-font-scale, 1));
-  box-shadow: 0 3px 12px color-mix(in srgb, var(--color-text) 5%, transparent);
-  transition: border-color 180ms ease, box-shadow 180ms ease;
-}
-
-.menu-search::placeholder { color: var(--color-muted); }
-.menu-search:focus {
-  border-color: var(--color-accent);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-accent) 12%, transparent);
-  outline: none;
-}
-
-@media (max-width: 640px) {
-  .app { padding: 18px 16px 40px; }
-  .menu-controls {
-    align-items: stretch;
-    flex-direction: column;
-    gap: 9px;
-    margin: 22px 0 14px;
-  }
-  .menu-search { width: 100%; min-height: 48px; }
-}
-
-
 
