@@ -1,23 +1,27 @@
+import { useEffect, useRef } from "react";
 import "./CategoryTabs.css";
 
-const categories = ["Все", "Салаты", "Напитки", "Блюда", "Десерты"];
+function CategoryTabs({ categories, activeCategory, onCategoryChange, t }) {
+  const strip = useRef(null);
+  useEffect(() => {
+    const container = strip.current;
+    const active = container?.querySelector('[aria-current="location"]');
+    if (!active) return;
+    const left = active.offsetLeft - container.offsetLeft;
+    if (left < container.scrollLeft) container.scrollTo({ left: Math.max(0, left - 8), behavior: "smooth" });
+    else if (left + active.offsetWidth > container.scrollLeft + container.clientWidth)
+      container.scrollTo({ left: left + active.offsetWidth - container.clientWidth + 8, behavior: "smooth" });
+  }, [activeCategory]);
 
-function CategoryTabs({ activeCategory, onCategoryChange, t }) {
   return (
-    <nav className="category-tabs" aria-label={t.categoriesAria}>
-      {categories.map((category) => (
-        <button
-          key={category}
-          className={`category-tabs__button ${activeCategory === category ? "category-tabs__button--active" : ""}`}
-          type="button"
-          aria-pressed={activeCategory === category}
-          onClick={() => onCategoryChange(category)}
-        >
-          {t.categories[category]}
-        </button>
+    <nav className="category-tabs" aria-label={t.categoriesAria} ref={strip}>
+      {[{ id: "all", name: "Все блюда" }, ...categories].map(({ id, name }) => (
+        <button key={id} type="button"
+          className={`category-tabs__button ${activeCategory === id ? "category-tabs__button--active" : ""}`}
+          aria-current={activeCategory === id ? "location" : undefined}
+          onClick={() => onCategoryChange(id)}>{name}</button>
       ))}
     </nav>
   );
 }
-
 export default CategoryTabs;
